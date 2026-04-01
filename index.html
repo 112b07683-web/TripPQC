@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🏝️ 2027 富國島 6 天 5 夜深度自由行</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;700&family=Inter:wght@400;700&display=swap');
+        
+        :root {
+            --primary: #0ea5e9;
+            --secondary: #f59e0b;
+        }
+
+        body {
+            font-family: 'Noto Sans TC', 'Inter', sans-serif;
+            scroll-behavior: smooth;
+            background-color: #f8fafc;
+        }
+
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .hero-gradient {
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1583275484611-5b4c7f07011d?auto=format&fit=crop&q=80&w=1600');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .day-tab.active {
+            background-color: var(--primary);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .fade-in {
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .nav-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 0.75rem;
+            padding: 4px 12px;
+            background-color: #f1f5f9;
+            color: #475569;
+            border-radius: 9999px;
+            transition: all 0.2s;
+            margin-top: 8px;
+        }
+
+        .nav-btn:hover {
+            background-color: #e2e8f0;
+            color: #0ea5e9;
+        }
+
+        .lang-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Language Toggle -->
+    <div class="lang-toggle">
+        <button onclick="toggleLang()" class="glass-effect px-4 py-2 rounded-full font-bold shadow-lg border border-white flex items-center gap-2 hover:bg-white transition-colors">
+            <i class="fa-solid fa-globe text-sky-500"></i>
+            <span id="lang-text">English</span>
+        </button>
+    </div>
+
+    <!-- Header / Hero -->
+    <header class="h-screen hero-gradient flex items-center justify-center text-center text-white relative">
+        <div class="px-4">
+            <h1 id="hero-title" class="text-5xl md:text-7xl font-bold mb-4 drop-shadow-lg">探索富國島</h1>
+            <p id="hero-subtitle" class="text-xl md:text-2xl mb-8 opacity-90">2027/2/17 - 2/22 深度自由行攻略</p>
+            <a href="#itinerary" id="hero-btn" class="bg-sky-500 hover:bg-sky-600 text-white px-8 py-3 rounded-full font-bold transition-all shadow-xl">
+                立即開啟旅程
+            </a>
+        </div>
+        <div class="absolute bottom-10 animate-bounce">
+            <i class="fa-solid fa-chevron-down text-3xl"></i>
+        </div>
+    </header>
+
+    <!-- Essential Info Section -->
+    <section class="py-16 container mx-auto px-4">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="p-6 rounded-2xl glass-effect shadow-sm card-hover border-l-4 border-sky-500">
+                <h3 id="info-t1" class="text-xl font-bold mb-3 text-sky-700"><i class="fa-solid fa-plane-arrival mr-2"></i> 航班資訊</h3>
+                <ul id="info-c1" class="text-gray-600 space-y-2 text-sm">
+                    <li>• 去程：<strong>JX705</strong> (TPE ✈ PQC)</li>
+                    <li>• 回程：<strong>JX706</strong> (PQC ✈ TPE)</li>
+                    <li>• 航空公司：星宇航空 STARLUX</li>
+                </ul>
+            </div>
+            <div class="p-6 rounded-2xl glass-effect shadow-sm card-hover border-l-4 border-amber-500">
+                <h3 id="info-t2" class="text-xl font-bold mb-3 text-amber-700"><i class="fa-solid fa-cloud-sun mr-2"></i> 2月氣候狀況</h3>
+                <p id="info-c2" class="text-gray-600">您的旅遊日期處於乾季高峰，平均溫 28°C，降雨機率極低，海水能見度最高。</p>
+            </div>
+            <div class="p-6 rounded-2xl glass-effect shadow-sm card-hover border-l-4 border-emerald-500">
+                <h3 id="info-t3" class="text-xl font-bold mb-3 text-emerald-700"><i class="fa-solid fa-wallet mr-2"></i> 貼心提醒</h3>
+                <p id="info-c3" class="text-gray-600">2月是旺季，熱門餐廳（如海底餐廳）建議提早 2 週預約。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Itinerary Section -->
+    <section id="itinerary" class="py-16 bg-slate-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 id="itinerary-title" class="text-4xl font-bold text-slate-800">每日行程排程</h2>
+                <div class="w-20 h-1 bg-sky-500 mx-auto mt-4"></div>
+            </div>
+
+            <!-- Day Selector -->
+            <div class="flex flex-wrap justify-center gap-4 mb-12" id="day-selector">
+                <!-- Day buttons populated by JS -->
+            </div>
+
+            <!-- Day Contents -->
+            <div id="day-content" class="max-w-4xl mx-auto">
+                <!-- JavaScript handles content generation -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Food Section -->
+    <section class="py-16 container mx-auto px-4">
+        <div class="text-center mb-12">
+            <h2 id="food-title" class="text-4xl font-bold text-slate-800">在地必吃美食</h2>
+            <p id="food-subtitle" class="text-gray-500 mt-2">Phu Quoc Foodie Map</p>
+        </div>
+        <div id="food-grid" class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+            <!-- Food items populated by JS -->
+        </div>
+    </section>
+
+    <footer class="bg-slate-800 text-white py-10 text-center">
+        <p id="footer-text" class="opacity-70">© 2027 富國島深度自由行攻略</p>
+        <p id="footer-wish" class="text-sm mt-2">祝您在 2/17 ~ 2/22 擁有一段完美的旅程！</p>
+    </footer>
+
+    <script>
+        let currentLang = 'zh';
+        let currentDay = 1;
+
+        const dateMap = {
+            1: "2/17", 2: "2/18", 3: "2/19", 4: "2/20", 5: "2/21", 6: "2/22"
+        };
+
+        const translations = {
+            zh: {
+                heroTitle: "探索富國島",
+                heroSubtitle: "2027/2/17 - 2/22 深度自由行攻略",
+                heroBtn: "立即開啟旅程",
+                infoT1: "航班資訊",
+                infoC1: "<li>• 去程：<strong>JX705</strong> (TPE ✈ PQC)</li><li>• 回程：<strong>JX706</strong> (PQC ✈ TPE)</li><li>• 航空公司：星宇航空 STARLUX</li>",
+                infoT2: "2月氣候狀況",
+                infoC2: "您的旅遊日期處於乾季高峰，平均溫 28°C，降雨機率極低，海水能見度最高。",
+                infoT3: "貼心提醒",
+                infoC3: "2月是旺季，熱門餐廳（如海底餐廳）建議提早 2 週預約。",
+                itineraryTitle: "每日行程排程",
+                foodTitle: "在地必吃美食",
+                foodSubtitle: "Phu Quoc Foodie Map",
+                footerText: "© 2027 富國島深度自由行攻略",
+                footerWish: "祝您在 2/17 ~ 2/22 擁有一段完美的旅程！",
+                googleMaps: "Google 地圖",
+                restaurantPos: "餐廳位置",
+                recommend: "推薦美食",
+                toggle: "English"
+            },
+            en: {
+                heroTitle: "Explore Phu Quoc",
+                heroSubtitle: "Feb 17 - Feb 22, 2027 Travel Plan",
+                heroBtn: "Start Journey",
+                infoT1: "Flight Info",
+                infoC1: "<li>• Out: <strong>JX705</strong> (TPE ✈ PQC)</li><li>• Ret: <strong>JX706</strong> (PQC ✈ TPE)</li><li>• Airline: STARLUX Airlines</li>",
+                infoT2: "Feb Climate",
+                infoC2: "Peak dry season during your stay. Avg 28°C, zero rain, perfect water clarity.",
+                infoT3: "Travel Notes",
+                infoC3: "February is peak season. Book popular restaurants (Deep Sea) 2 weeks ahead.",
+                itineraryTitle: "Daily Itinerary",
+                foodTitle: "Must-Eat Local Food",
+                foodSubtitle: "Phu Quoc Foodie Map",
+                footerText: "© 2027 Phu Quoc Travel Guide",
+                footerWish: "Enjoy your perfect trip from Feb 17 to 22!",
+                googleMaps: "Maps",
+                restaurantPos: "Location",
+                recommend: "Recommended",
+                toggle: "中文版本"
+            }
+        };
+
+        const foodData = {
+            zh: [
+                { emoji: "🍜", name: "小卷米粉", desc: "Bún Quậy", search: "Bun Quay Phu Quoc" },
+                { emoji: "🥘", name: "鐵帽火鍋", desc: "越式海鮮火鍋", search: "Phu Quoc Lẩu Mắm" },
+                { emoji: "🥥", name: "椰子咖啡", desc: "Cong Caphe", search: "Cong Caphe Phu Quoc" },
+                { emoji: "🦐", name: "現烤海鮮", desc: "陽東夜市首選", search: "Phu Quoc Night Market" }
+            ],
+            en: [
+                { emoji: "🍜", name: "Bun Quay", desc: "Squid Rice Noodles", search: "Bun Quay Phu Quoc" },
+                { emoji: "🥘", name: "Hat Hotpot", desc: "Vietnamese Seafood Hotpot", search: "Phu Quoc Lẩu Mắm" },
+                { emoji: "🥥", name: "Coconut Coffee", desc: "Cong Caphe Classic", search: "Cong Caphe Phu Quoc" },
+                { emoji: "🦐", name: "Grilled Seafood", desc: "Night Market Selection", search: "Phu Quoc Night Market" }
+            ]
+        };
+
+        const itineraryData = {
+            zh: {
+                1: {
+                    location: "北島 (North)",
+                    title: "抵達與「不夜城」初探",
+                    items: [
+                        { time: "上午", label: "星宇航空 JX705", desc: "由桃園國際機場 (TPE) 出發前往富國島 (PQC)。" },
+                        { time: "下午", label: "抵達富國島", desc: "抵達後搭乘接駁車前往北島飯店辦理入。住" },
+                        { time: "傍晚", label: "富國大世界 Grand World", desc: "彩色威尼斯建築、泰迪熊博物館、貢多拉船。" },
+                        { time: "21:30", label: "威尼斯之色", desc: "必看的大型水上雷射表演。" }
+                    ],
+                    restaurant: "Venice Cafe 椰子咖啡"
+                },
+                2: {
+                    location: "北島 (North)",
+                    title: "野生動物與童話樂園",
+                    items: [
+                        { time: "上午", label: "珍珠野生動物園 Vinpearl Safari", desc: "餵食長頸鹿、搭乘野生動物導覽巴士。" },
+                        { time: "下午", label: "珍珠遊樂園 VinWonders", desc: "巨型海龜水族館、水上樂園。" },
+                        { time: "晚上", label: "城堡表演", desc: "樂園門口壯觀的聲光煙火秀。" }
+                    ],
+                    restaurant: "Deep Sea 海底餐廳"
+                },
+                3: {
+                    location: "北島 → 中區",
+                    title: "秘境沙灘與市區探險",
+                    items: [
+                        { time: "上午", label: "海星沙灘 Starfish Beach", desc: "尋找紅色海星，體驗純淨沙灘。" },
+                        { time: "下午", label: "桑奈貝殼海灘 Sunset Sanato", desc: "超現實藝術裝置與夕陽拍照勝地。" },
+                        { time: "晚上", label: "陽東夜市 Phu Quoc Night Market", desc: "品嚐小吃並購買手工藝伴手禮。" }
+                    ],
+                    restaurant: "Bún Quậy KIẾN-XÂY 小卷米粉"
+                },
+                4: {
+                    location: "南島 (South)",
+                    title: "最長纜車與日落小鎮",
+                    items: [
+                        { time: "上午", label: "香島跨海纜車 Hon Thom Cable Car", desc: "世界最長跨海纜車，俯瞰翡翠海。" },
+                        { time: "下午", label: "香島太陽世界 Aquatopia", desc: "盡情玩轉南島頂級水上樂園。" },
+                        { time: "傍晚", label: "日落小鎮 Sunset Town", desc: "漫步地中海風情街道與親吻之橋。" }
+                    ],
+                    restaurant: "The Home Pizza (魚露披薩)"
+                },
+                5: {
+                    location: "南島 (South)",
+                    title: "跳島浮潛與煙火盛宴",
+                    items: [
+                        { time: "日間", label: "南島跳島遊 (3-4島)", desc: "雲腿島、指甲島浮潛，水下能見度極佳。" },
+                        { time: "傍晚", label: "VUI-Fest 夜市", desc: "海濱特色市集，享受露天音樂。" },
+                        { time: "晚上", label: "海洋之吻秀 Kiss of the Sea", desc: "世界級水幕表演與絕美煙火。" }
+                    ],
+                    restaurant: "Hạnh Nhung Luxury (鐵帽火鍋)"
+                },
+                6: {
+                    location: "中區 (Central)",
+                    title: "文化巡禮與採買歸途",
+                    items: [
+                        { time: "上午", label: "護國寺 Ho Quoc Pagoda", desc: "富國島最大的海景佛寺。" },
+                        { time: "中午", label: "Kingkong Mart", desc: "最後大補貨：胡椒、腰果、果乾。" },
+                        { time: "下午", label: "星宇航空 JX706", desc: "前往機場搭乘回程航班返回桃園機場 (TPE)。" }
+                    ],
+                    restaurant: "Xin Chao Seafood 海景餐廳"
+                }
+            },
+            en: {
+                1: {
+                    location: "North",
+                    title: "Arrival & Grand World",
+                    items: [
+                        { time: "AM", label: "STARLUX JX705", desc: "Depart from Taipei (TPE) to Phu Quoc (PQC)." },
+                        { time: "PM", label: "Arrival", desc: "Transfer to North island hotel after landing." },
+                        { time: "Evening", label: "Grand World Phu Quoc", desc: "Venetian canals, Teddy Bear Museum, and Gondolas." },
+                        { time: "21:30", label: "The Color of Venice", desc: "Stunning water laser show at the grand canal." }
+                    ],
+                    restaurant: "Venice Cafe Coconut Coffee"
+                },
+                2: {
+                    location: "North",
+                    title: "Safari & Theme Park",
+                    items: [
+                        { time: "AM", label: "Vinpearl Safari", desc: "Feed giraffes and take the safari bus safari." },
+                        { time: "PM", label: "VinWonders Park", desc: "Visit the Giant Turtle and the water park." },
+                        { time: "Night", label: "Castle Show", desc: "Magical night fireworks show at the entrance." }
+                    ],
+                    restaurant: "Deep Sea Restaurant"
+                },
+                3: {
+                    location: "North → Central",
+                    title: "Secret Beach & Town",
+                    items: [
+                        { time: "AM", label: "Starfish Beach", desc: "Find red starfish in the crystal shallow water." },
+                        { time: "PM", label: "Sunset Sanato", desc: "Epic surreal sculptures and sunset photography." },
+                        { time: "Night", label: "Phu Quoc Night Market", desc: "Local snacks and souvenir shopping in Duong Dong." }
+                    ],
+                    restaurant: "Bun Quay KIEN-XAY"
+                },
+                4: {
+                    location: "South",
+                    title: "Cable Car & Sunset Town",
+                    items: [
+                        { time: "AM", label: "Hon Thom Cable Car", desc: "World's longest sea-crossing cable car." },
+                        { time: "PM", label: "Aquatopia Water Park", desc: "Enjoy world-class slides on Pineapple Island." },
+                        { time: "Sunset", label: "Sunset Town", desc: "Walk through Mediterranean streets and Kiss Bridge." }
+                    ],
+                    restaurant: "The Home Pizza (Fish Sauce Pizza)"
+                },
+                5: {
+                    location: "South",
+                    title: "Island Hopping & Show",
+                    items: [
+                        { time: "Day", label: "Island Hopping Tour", desc: "Snorkeling at May Rut and Mong Tay islands." },
+                        { time: "Evening", label: "VUI-Fest Market", desc: "Seafront market with live music and food." },
+                        { time: "Night", label: "Kiss of the Sea", desc: "Multimedia show with spectacular fireworks." }
+                    ],
+                    restaurant: "Hanh Nhung Luxury (Viet Hotpot)"
+                },
+                6: {
+                    location: "Central",
+                    title: "Culture & Shopping",
+                    items: [
+                        { time: "AM", label: "Ho Quoc Pagoda", desc: "Visit the largest temple overlooking the ocean." },
+                        { time: "Noon", label: "Kingkong Mart", desc: "Final shopping for nuts and fish sauce." },
+                        { time: "PM", label: "STARLUX JX706", desc: "Transfer to airport for return flight to Taipei (TPE)." }
+                    ],
+                    restaurant: "Xin Chao Seafood Restaurant"
+                }
+            }
+        };
+
+        function toggleLang() {
+            currentLang = currentLang === 'zh' ? 'en' : 'zh';
+            updateUI();
+        }
+
+        function updateUI() {
+            const t = translations[currentLang];
+            document.getElementById('lang-text').innerText = t.toggle;
+            document.getElementById('hero-title').innerText = t.heroTitle;
+            document.getElementById('hero-subtitle').innerText = t.heroSubtitle;
+            document.getElementById('hero-btn').innerText = t.heroBtn;
+            document.getElementById('info-t1').innerHTML = `<i class="fa-solid fa-plane-arrival mr-2"></i> ${t.infoT1}`;
+            document.getElementById('info-c1').innerHTML = t.infoC1;
+            document.getElementById('info-t2').innerHTML = `<i class="fa-solid fa-cloud-sun mr-2"></i> ${t.infoT2}`;
+            document.getElementById('info-c2').innerText = t.infoC2;
+            document.getElementById('info-t3').innerHTML = `<i class="fa-solid fa-wallet mr-2"></i> ${t.infoT3}`;
+            document.getElementById('info-c3').innerText = t.infoC3;
+            document.getElementById('itinerary-title').innerText = t.itineraryTitle;
+            document.getElementById('food-title').innerText = t.foodTitle;
+            document.getElementById('food-subtitle').innerText = t.foodSubtitle;
+            document.getElementById('footer-text').innerText = t.footerText;
+            document.getElementById('footer-wish').innerText = t.footerWish;
+
+            // Update Day Selector
+            const selector = document.getElementById('day-selector');
+            selector.innerHTML = '';
+            for (let i = 1; i <= 6; i++) {
+                const btn = document.createElement('button');
+                btn.onclick = () => showDay(i);
+                btn.className = `day-tab px-5 py-2 rounded-full font-bold shadow-md transition-all ${currentDay === i ? 'active' : ''}`;
+                btn.innerHTML = `<div>DAY ${i}</div><div class="text-[10px] opacity-70 font-normal">${dateMap[i]}</div>`;
+                selector.appendChild(btn);
+            }
+
+            // Update Food Grid
+            const grid = document.getElementById('food-grid');
+            grid.innerHTML = foodData[currentLang].map(f => `
+                <div class="p-4 bg-white rounded-2xl shadow-sm card-hover">
+                    <div class="text-4xl mb-3">${f.emoji}</div>
+                    <h4 class="font-bold">${f.name}</h4>
+                    <p class="text-xs text-gray-500 mb-2">${f.desc}</p>
+                    <a href="https://www.google.com/maps/search/${encodeURIComponent(f.search)}" target="_blank" class="nav-btn">
+                        <i class="fa-solid fa-location-dot"></i> ${t.googleMaps}
+                    </a>
+                </div>
+            `).join('');
+
+            showDay(currentDay);
+        }
+
+        function showDay(day) {
+            currentDay = day;
+            document.querySelectorAll('.day-tab').forEach((tab, index) => {
+                if (index + 1 === day) tab.classList.add('active');
+                else tab.classList.remove('active');
+            });
+
+            const t = translations[currentLang];
+            const data = itineraryData[currentLang][day];
+            const contentDiv = document.getElementById('day-content');
+            
+            let itemsHtml = data.items.map(item => `
+                <div class="flex gap-4">
+                    <div class="text-sky-500 font-bold min-w-[60px] pt-1 text-sm">${item.time}</div>
+                    <div class="flex-1">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <h4 class="font-bold text-lg text-slate-800">${item.label}</h4>
+                            ${item.label.includes('飯店') || item.label.includes('表演') || item.label.includes('JX') || item.label.includes('抵達') ? '' : `
+                                <a href="https://www.google.com/maps/search/${encodeURIComponent(item.label + ' Phu Quoc')}" target="_blank" class="nav-btn">
+                                    <i class="fa-solid fa-location-dot"></i> ${t.googleMaps}
+                                </a>
+                            `}
+                        </div>
+                        <p class="text-gray-600 mt-1 text-sm">${item.desc}</p>
+                    </div>
+                </div>
+            `).join('');
+
+            contentDiv.innerHTML = `
+                <div class="day-panel fade-in">
+                    <div class="bg-white p-6 md:p-8 rounded-3xl shadow-lg border border-slate-100">
+                        <div class="flex items-center justify-between mb-8 flex-wrap gap-4">
+                            <div class="flex items-center">
+                                <span class="bg-sky-100 text-sky-600 px-4 py-1 rounded-full font-bold mr-4 text-xs">${data.location}</span>
+                                <h3 class="text-2xl font-bold text-slate-800">${data.title}</h3>
+                            </div>
+                            <div class="flex flex-col items-end">
+                                <div class="bg-amber-100 text-amber-700 px-3 py-1 rounded-lg text-xs font-bold flex items-center">
+                                    <i class="fa-solid fa-star mr-2"></i> ${t.recommend}: ${data.restaurant}
+                                </div>
+                                <a href="https://www.google.com/maps/search/${encodeURIComponent(data.restaurant + ' Phu Quoc')}" target="_blank" class="nav-btn self-end">
+                                    <i class="fa-solid fa-location-arrow"></i> ${t.restaurantPos}
+                                </a>
+                            </div>
+                        </div>
+                        <div class="space-y-8 relative">
+                            <div class="absolute left-[30px] top-4 bottom-4 w-px bg-slate-100 hidden md:block border-dashed border-l"></div>
+                            ${itemsHtml}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        window.onload = updateUI;
+    </script>
+</body>
+</html>
